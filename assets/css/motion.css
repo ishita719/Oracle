@@ -1,0 +1,160 @@
+/* Oracle CPA — motion layer (loaded after style.css) */
+
+/* ---------- preloader ---------- */
+.preloader{position:fixed;inset:0;z-index:200;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 45%,#2A1858 0%,#120E26 70%);
+  transition:opacity .8s ease,visibility .8s;animation:plAuto .6s ease 3.4s forwards}
+.preloader.done{opacity:0;visibility:hidden;pointer-events:none}
+.pl-inner{display:grid;justify-items:center;gap:20px;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.preloader.done .pl-inner{transform:scale(1.18)}
+.pl-logo{position:relative;width:132px;height:132px}
+.pl-logo img{position:absolute;inset:22px;width:88px;height:88px;animation:plPop 1s cubic-bezier(.2,.8,.2,1.25) both}
+.pl-logo svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 1.6s linear infinite}
+.pl-name{font-family:"Sora",sans-serif;color:#fff;font-weight:600;font-size:20px;letter-spacing:.34em;animation:plName 1.1s .2s cubic-bezier(.2,.7,.2,1) both}
+.pl-sub{font-size:10px;letter-spacing:.32em;color:rgba(255,255,255,.55);margin-top:-12px;animation:plName 1.1s .35s cubic-bezier(.2,.7,.2,1) both}
+.pl-bar{width:170px;height:2px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}
+.pl-bar i{display:block;height:100%;background:var(--grad);transform-origin:left;animation:plBar 1.3s cubic-bezier(.6,0,.2,1) both}
+@keyframes plPop{from{opacity:0;transform:scale(.3) rotate(-90deg)}to{opacity:1;transform:none}}
+@keyframes plName{from{opacity:0;letter-spacing:1em}to{opacity:1}}
+@keyframes plBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes plAuto{to{opacity:0;visibility:hidden}}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* hold the hero entrance until the preloader lifts */
+.js-loading .rise,.js-loading .split-h1 .w>span{animation-play-state:paused!important}
+
+/* ---------- scroll progress ---------- */
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:var(--grad);transform-origin:left;transform:scaleX(0);pointer-events:none}
+
+/* ---------- cursor ---------- */
+.cur-dot,.cur-ring{position:fixed;left:0;top:0;border-radius:50%;pointer-events:none;z-index:300;opacity:0;transition:opacity .3s}
+.cur-dot{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--magenta);box-shadow:0 0 12px rgba(193,59,214,.9)}
+.cur-ring{width:40px;height:40px;margin:-20px 0 0 -20px;border:1.5px solid rgba(193,59,214,.55);transition:opacity .3s,width .3s,height .3s,margin .3s,background .3s,border-color .3s}
+.cur-ring.big{width:74px;height:74px;margin:-37px 0 0 -37px;background:rgba(193,59,214,.08);border-color:rgba(47,196,176,.55)}
+.has-cursor .cur-dot,.has-cursor .cur-ring{opacity:1}
+
+/* ---------- hero extras ---------- */
+.hero-particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-spot{position:absolute;inset:0;pointer-events:none;background:radial-gradient(620px circle at var(--mx,72%) var(--my,38%),rgba(193,59,214,.18),transparent 60%)}
+.hero-media{will-change:transform}
+.hero .container{will-change:transform,opacity}
+.split-h1 .w,.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.split-h1 .w>span{display:inline-block;transform:translateY(110%);animation:wordUp 1s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.45s + var(--i) * .075s)}
+@keyframes wordUp{to{transform:none}}
+.rotator{display:inline-block;text-align:left;transition:transform .45s cubic-bezier(.6,0,.4,1),opacity .45s,filter .45s;transform-origin:50% 100%}
+.rotator.out{transform:translateY(-35%) rotateX(75deg);opacity:0;filter:blur(8px)}
+.hero h1 .grad.rotator.word-in{animation:wordIn .65s cubic-bezier(.2,.7,.2,1),gradflow 7s ease infinite}
+@keyframes wordIn{from{transform:translateY(45%) rotateX(-75deg);opacity:0;filter:blur(8px)}to{transform:none;opacity:1;filter:none}}
+.hero-seal object{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+
+/* ---------- reveals: add a soft blur ---------- */
+.reveal{filter:blur(8px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.reveal.in{filter:none}
+.reveal.split{transform:none;filter:none}
+.split .w>span{display:inline-block;transform:translateY(110%);transition:transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0s) + var(--i) * .045s)}
+.split.in .w>span{transform:none}
+.eyebrow.reveal::after{transform:scale(0) rotate(-180deg);transition:transform .9s cubic-bezier(.2,.7,.2,1.4) .3s}
+.eyebrow.reveal.in::after{transform:none}
+.eyebrow.reveal::before{opacity:0;transition:opacity .6s ease .15s}
+.eyebrow.reveal.in::before{opacity:1}
+
+/* ---------- buttons ---------- */
+.btn-primary{position:relative;overflow:hidden;isolation:isolate}
+.btn-primary::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 4.5s ease-in-out infinite;z-index:-1;pointer-events:none}
+@keyframes shine{0%,62%{left:-60%}100%{left:130%}}
+.magnetic{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .25s,background .25s,color .25s}
+
+/* ---------- tilt cards ---------- */
+.loc{position:relative}
+.sheen{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;z-index:2;border-radius:inherit;
+  background:radial-gradient(420px circle at var(--sx,50%) var(--sy,50%),rgba(193,59,214,.12),transparent 45%)}
+.service .sheen{position:absolute;background:radial-gradient(420px circle at var(--sx,50%) var(--sy,50%),rgba(255,255,255,.32),transparent 45%)}
+.tilt-on .sheen{opacity:1}
+.tilt-on{will-change:transform}
+
+/* ---------- service icons draw themselves ---------- */
+.service.reveal .icon svg *{stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1) calc(var(--d,0s) + .45s)}
+.service.reveal.in .icon svg *{stroke-dashoffset:0}
+.service .icon{transition:background .4s,color .4s,transform .5s cubic-bezier(.2,.7,.2,1.4)}
+.service:hover .icon{transform:rotate(-8deg) scale(1.1)}
+
+/* ---------- stats: light sweep ---------- */
+.stats .container{position:relative}
+.stats .container::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.08) 48%,rgba(111,240,218,.10) 52%,transparent 65%);transform:translateX(-100%)}
+.stats.in-view .container::after{animation:sweep 2.2s ease .5s}
+@keyframes sweep{to{transform:translateX(100%)}}
+.stat b em{display:inline-block}
+
+/* ---------- soft sections: drifting colour blobs ---------- */
+.section.soft{overflow:clip}
+.section.soft::before,.section.soft::after{content:"";position:absolute;width:560px;height:560px;border-radius:50%;pointer-events:none;filter:blur(10px)}
+.section.soft::before{left:-180px;top:-120px;background:radial-gradient(circle,rgba(193,59,214,.13),transparent 65%);animation:blobA 18s ease-in-out infinite alternate}
+.section.soft::after{right:-200px;bottom:-160px;background:radial-gradient(circle,rgba(47,196,176,.13),transparent 65%);animation:blobB 22s ease-in-out infinite alternate}
+.section.soft>.container{position:relative;z-index:1}
+@keyframes blobA{to{transform:translate(220px,180px) scale(1.25)}}
+@keyframes blobB{to{transform:translate(-240px,-160px) scale(1.2)}}
+
+/* ---------- marquee: two rows, leans with scroll speed ---------- */
+.marquee-track.rev{animation-direction:reverse;animation-duration:46s;margin-top:14px}
+.marquee-track.rev span{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.55)}
+.marquee-track.rev span::after{-webkit-text-stroke:0;color:var(--magenta)}
+.marquee span{transform:skewX(var(--skew,0deg));transition:transform .25s ease-out}
+
+/* ---------- journey cards ---------- */
+.stage .big{transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .6s}
+.stage:hover .big{transform:translateY(8px) scale(1.08);opacity:.22}
+
+/* ---------- team ---------- */
+.team-card .avatar::after{content:"";position:absolute;inset:-9px;border-radius:50%;
+  background:conic-gradient(from 0deg,#C13BD6,#2FC4B0,#E3B05C,#5B21D6,#C13BD6);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));
+  animation:spin 6s linear infinite}
+.team-card::before{animation:blobA 14s ease-in-out infinite alternate}
+.chips span{transition:transform .3s cubic-bezier(.2,.7,.2,1.4),background .3s,color .3s}
+.chips span:hover{transform:translateY(-3px);background:var(--purple);color:#fff}
+
+/* ---------- testimonials ---------- */
+.t-slide .t-card{opacity:.15;transform:scale(.94);filter:blur(4px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1),filter .8s}
+.t-slide.cur .t-card{opacity:1;transform:none;filter:none}
+.big-quote{animation:floatq 7s ease-in-out infinite}
+@keyframes floatq{0%,100%{transform:translateX(-50%) translateY(0) rotate(0)}50%{transform:translateX(-50%) translateY(14px) rotate(-6deg)}}
+.t-dots button{position:relative;overflow:hidden}
+.t-dots button.on{background:rgba(255,255,255,.25)}
+.t-dots button.on::after{content:"";position:absolute;inset:0;background:var(--grad);transform-origin:left;animation:dotfill 7s linear forwards}
+@keyframes dotfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* ---------- process timeline draws in ---------- */
+.process-line{position:absolute;left:8%;right:8%;top:34px;height:2px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform 2s cubic-bezier(.5,0,.2,1) .2s;pointer-events:none}
+.process.run .process-line{transform:scaleX(1)}
+.process.run .step .dot{animation:dotLit .7s cubic-bezier(.2,.7,.2,1.4) forwards;animation-delay:calc(.35s + var(--n) * .5s)}
+@keyframes dotLit{50%{transform:scale(1.18)}to{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 12px 30px -10px rgba(193,59,214,.7)}}
+.step .dot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(193,59,214,.35);opacity:0}
+.process.run .step .dot::after{animation:ring 2.4s ease-out infinite;animation-delay:calc(1s + var(--n) * .5s)}
+@keyframes ring{0%{opacity:.8;transform:scale(.9)}100%{opacity:0;transform:scale(1.5)}}
+
+/* ---------- locations ---------- */
+.loc-body li svg{transition:transform .4s cubic-bezier(.2,.7,.2,1.6)}
+.loc-body li:hover svg{transform:translateY(-3px) scale(1.15)}
+
+/* ---------- contact band: moving aurora ---------- */
+.cta-band::before{inset:-30%;animation:aurora 16s ease-in-out infinite alternate}
+@keyframes aurora{0%{transform:rotate(0) scale(1)}50%{transform:rotate(14deg) scale(1.12) translate(4%,2%)}100%{transform:rotate(-10deg) scale(1.05) translate(-3%,-2%)}}
+form.contact{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+form.contact:focus-within{transform:translateY(-4px);box-shadow:0 30px 60px -28px rgba(0,0,0,.6)}
+form.contact input:focus,form.contact select:focus,form.contact textarea:focus{box-shadow:0 0 0 4px rgba(193,59,214,.14)}
+
+/* ---------- footer ---------- */
+footer{position:relative}
+footer::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);background-size:200% 100%;animation:gradflow 6s ease infinite}
+.foot .seal{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.foot .seal:hover{transform:rotate(360deg) scale(1.05)}
+.foot a{transition:color .25s,padding .25s}
+.foot ul a:hover{padding-left:6px}
+
+@media (max-width:1080px){.process-line{display:none}}
+@media (prefers-reduced-motion:reduce){
+  .preloader,.cur-dot,.cur-ring,.hero-particles,.scroll-progress{display:none!important}
+  .split-h1 .w>span,.split .w>span{transform:none!important}
+  .reveal{filter:none}
+  .t-slide .t-card{opacity:1;transform:none;filter:none}
+  .service.reveal .icon svg *{stroke-dashoffset:0}
+}
