@@ -26,6 +26,16 @@ It is a static site: no build step and no dependencies.
 
 All animations respect the visitor's "reduce motion" setting.
 
+## SEO
+
+- Title, meta description, canonical URL, `robots` and Canadian locale/geo tags in `index.html`.
+- Open Graph and Twitter cards with a 1200×630 share image (`assets/img/og-image.jpg`).
+- Structured data (JSON-LD): the organization, both offices (address, phone, hours, map), the website and the FAQ.
+- `robots.txt` and `sitemap.xml`.
+- One `h1`, then `h2` per section and `h3` below it.
+
+The canonical URL, share image and sitemap point to **https://oraclecpa.ca/**. If the site goes live at a different address, update `SITE` in those places (search for `oraclecpa.ca` in `index.html`, `robots.txt` and `sitemap.xml`).
+
 ## Notes before going live
 
 - The contact form opens the visitor's own email app (`mailto:info@oraclecpa.ca`); it does not send from the server.
