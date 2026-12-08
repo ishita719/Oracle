@@ -68,7 +68,7 @@
   /* ---------- brand wipe when a menu link jumps to a section ---------- */
   if (!reduce) {
     const wipe = document.createElement('div'); wipe.className = 'page-wipe'; wipe.setAttribute('aria-hidden', 'true');
-    wipe.innerHTML = '<img src="assets/img/oracle-cpa-emblem.svg" alt="">';
+    wipe.innerHTML = '<img src="assets/img/oracle-cpa-emblem.svg" alt="Oracle CPA emblem">';
     document.body.appendChild(wipe);
     let busy = false;
     $$('.nav a[href^="#"]').forEach(a => a.addEventListener('click', e => {

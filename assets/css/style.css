@@ -341,3 +341,6 @@ footer{background:var(--navy);color:rgba(255,255,255,.7);padding:80px 0 30px;mar
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (max-width:700px){.statement{padding:90px 0 100px}.statement-mark{width:300px;height:300px;margin-top:-150px;right:-120px}}
 @media (prefers-reduced-motion:reduce){.statement-text .sw{opacity:1}}
+.team-facts{position:relative;list-style:none;margin:0 0 26px;padding:0 0 0 18px;border-left:3px solid var(--magenta);display:grid;gap:8px;font-family:"Sora",sans-serif;font-size:17px;color:#fff}
+.team-card .btn{position:relative}
+.foot-privacy{margin-left:10px;text-decoration:underline;text-underline-offset:3px}

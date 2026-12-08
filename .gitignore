@@ -1,4 +1,9 @@
-﻿Thumbs.db
+node_modules/
+.wrangler/
+.env
+.env.*
+.dev.vars
+Thumbs.db
 .DS_Store
 desktop.ini
 *.zip

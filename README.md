@@ -14,6 +14,8 @@ It is a static site: no build step and no dependencies.
 | Path | What it is |
 | --- | --- |
 | `index.html` | The page and all its content |
+| `privacy.html` | Privacy policy (draft for client review) |
+| `llms.txt` | Plain-text summary of services and offices for AI search |
 | `assets/css/style.css` | Layout, typography and colours |
 | `assets/css/motion.css`, `motion2.css`, `motion3.css` | Animation layers 1–3 |
 | `assets/js/main.js` | Menu, hero film labels, reviews slider, FAQ, contact form |
@@ -36,10 +38,22 @@ All animations respect the visitor's "reduce motion" setting.
 
 The canonical URL, share image and sitemap point to **https://oraclecpa.ca/**. If the site goes live at a different address, update `SITE` in those places (search for `oraclecpa.ca` in `index.html`, `robots.txt` and `sitemap.xml`).
 
-## Notes before going live
+## Launch checklist (from the dev fix list)
 
-- The contact form opens the visitor's own email app (`mailto:info@oraclecpa.ca`); it does not send from the server.
-- Client reviews are reproduced word for word from the current site; please confirm the reviews that mention "Hardeep".
-- The hero film includes footage from the firm's own existing homepage video.
+Preview-only settings to undo at launch:
+
+- `index.html` and `privacy.html` carry `<meta name="robots" content="noindex, nofollow">` so the preview is not indexed. At launch, restore `index, follow, max-image-preview:large` on `index.html` and remove it from `privacy.html`. The canonical stays on https://oraclecpa.ca/.
+- The contact form sends nothing yet: it shows "Form connects to your office email at launch." Replace the submit handler in `assets/js/main.js` with a POST to a Worker endpoint that emails info@oraclecpa.ca (transactional email key stored with `wrangler secret put`, never committed), add Cloudflare Turnstile and a honeypot field, success and error states, and send a test enquiry.
+
+Still open, waiting on the client:
+
+- Booking and logins: "Book online" points to the WordPress site at oraclecpa.ca/appointments/new-appointment/. Agree the plan (for example moving WordPress to portal.oraclecpa.ca), update every link and test booking end to end before DNS changes.
+- Client Portal: no link until the client gives the correct URL.
+- Reviews mentioning "Hardeep" are flagged in an HTML comment until the client says keep, edit or replace.
+- `privacy.html` is a draft under BC PIPA; the client must review it and name a privacy officer. Add terms if required.
+- Replace the "SB" initials avatar with a photo of Sunbir once supplied.
+- Add `geo` coordinates to each office in the JSON-LD once confirmed from the Google Business Profile.
+
+Already in place: favicon, logo, seal and share image are in `assets/img/` in this repo, so they ship with the production build; `llms.txt` summarises services and offices.
 
 Made by [Opsvera Systems](https://www.opsverasystems.ca/).

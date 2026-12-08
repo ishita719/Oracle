@@ -76,15 +76,14 @@
   /* ---------- FAQ: one open at a time ---------- */
   // (one-at-a-time FAQ with smooth open/close now lives in motion2.js)
 
-  /* ---------- contact form (opens the visitor's email app) ---------- */
+  /* ---------- contact form (preview: no backend yet, nothing is sent) ---------- */
   const form = $('#contact-form'), note = $('#form-note');
   form.addEventListener('submit', e => {
     e.preventDefault();
     const f = new FormData(form);
     if (!f.get('name') || !f.get('email') || !f.get('message')) { note.textContent = 'Please add your name, email and a message.'; note.style.color = '#C13BD6'; return; }
-    const body = `Name: ${f.get('name')}\nEmail: ${f.get('email')}\nPhone: ${f.get('phone') || '-'}\nInterested in: ${f.get('service')}\n\n${f.get('message')}`;
-    location.href = `mailto:info@oraclecpa.ca?subject=${encodeURIComponent('Website enquiry: ' + f.get('service'))}&body=${encodeURIComponent(body)}`;
-    note.textContent = 'Opening your email app to send the message…'; note.style.color = '';
+    // Replace with a POST to the Worker endpoint at launch (see README).
+    note.textContent = 'Thanks. This preview does not send messages yet: the form connects to your office email at launch.'; note.style.color = '';
   });
 
   $('#year').textContent = new Date().getFullYear();
