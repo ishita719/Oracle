@@ -11,6 +11,7 @@
 <meta name="theme-color" content="#120E26">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/preview.css"><!-- PREVIEW ONLY -->
 <!-- DRAFT: the client must review and approve this policy (and name their privacy officer) before launch. -->
 <style>
   .legal-top{background:var(--navy);padding:22px 0}
@@ -30,7 +31,10 @@
   .legal-foot{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:14.5px}
 </style>
 </head>
-<body>
+<body class="has-preview">
+<!-- PREVIEW ONLY: remove at launch -->
+<div class="preview-banner" role="note">Preview by<b>OpsVera Systems</b></div>
+
 <header class="legal-top">
   <div class="container">
     <a class="brand" href="index.html"><img src="assets/img/oracle-cpa-emblem.svg" alt="Oracle CPA logo"><strong>ORACLE CPA</strong></a>
@@ -72,7 +76,7 @@
 </main>
 
 <footer class="legal-foot">
-  <div class="container">© 2026 Oracle CPA. All rights reserved.</div>
+  <div class="container">© 2026 Oracle CPA. All rights reserved. · <a href="terms.html">Terms of Use</a></div>
 </footer>
 </body>
 </html>

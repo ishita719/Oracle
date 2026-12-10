@@ -34,6 +34,7 @@
 <link rel="stylesheet" href="assets/css/motion.css">
 <link rel="stylesheet" href="assets/css/motion2.css">
 <link rel="stylesheet" href="assets/css/motion3.css">
+<link rel="stylesheet" href="assets/css/preview.css"><!-- PREVIEW ONLY -->
 <script>document.documentElement.classList.add("js-loading");setTimeout(function(){document.documentElement.classList.remove("js-loading")},4000)</script>
 <script type="application/ld+json">
 {
@@ -99,6 +100,11 @@
     "addressCountry": "CA"
    },
    "hasMap": "https://maps.google.com/maps?q=6678%20152%20St%20Unit%20108%2C%20Surrey%2C%20BC%20V3S%207J2",
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 49.1252,
+    "longitude": -122.8012
+   },
    "openingHoursSpecification": [
     {
      "@type": "OpeningHoursSpecification",
@@ -136,6 +142,11 @@
     "addressCountry": "CA"
    },
    "hasMap": "https://maps.google.com/maps?q=38%20Victoria%20Crescent%2C%20Nanaimo%2C%20BC%20V9R%205B8",
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 49.1636,
+    "longitude": -123.9355
+   },
    "openingHoursSpecification": [
     {
      "@type": "OpeningHoursSpecification",
@@ -252,7 +263,10 @@
 }
 </script>
 </head>
-<body>
+<body class="has-preview">
+<!-- PREVIEW ONLY: remove at launch -->
+<div class="preview-banner" role="note">Preview by<b>OpsVera Systems</b></div>
+
 <div class="preloader" aria-hidden="true">
   <div class="pl-inner">
     <div class="pl-logo">
@@ -564,11 +578,11 @@
         <object class="seal" data="assets/img/oracle-cpa-seal.svg" type="image/svg+xml" aria-label="Oracle CPA seal"></object>
         <p>Our team of accounting and financial professionals identifies the path to success for each client and the steps to get there. Ultimately, we help our clients achieve financial freedom.</p>
       </div>
-      <div><h3>Explore</h3><ul><li><a href="#about">Who We Are</a></li><li><a href="#services">Services</a></li><li><a href="#team">Our Team</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li><li><a href="privacy.html">Privacy Policy</a></li></ul></div>
+      <div><h3>Explore</h3><ul><li><a href="#about">Who We Are</a></li><li><a href="#services">Services</a></li><li><a href="#team">Our Team</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li></ul></div>
       <div><h3>Surrey</h3><ul><li>6678 152 St Unit 108<br>Surrey, BC V3S 7J2</li><li><a href="tel:+16042009595">604-200-9595</a></li><li><a href="mailto:info@oraclecpa.ca">info@oraclecpa.ca</a></li></ul></div>
       <div><h3>Nanaimo</h3><ul><li>38 Victoria Crescent<br>Nanaimo, BC V9R 5B8</li><li><a href="tel:+12364859500">236-485-9500</a></li><li>Mon to Fri, 9 am to 5 pm</li></ul></div>
     </div>
-    <div class="foot-bottom"><span>© <span id="year">2026</span> Oracle CPA. All rights reserved. <a class="foot-privacy" href="privacy.html">Privacy</a></span><span class="made-by">Made by <a href="https://www.opsverasystems.ca/" target="_blank" rel="noopener">Opsvera Systems</a></span><span>Chartered Professional Accountants · Surrey &amp; Nanaimo, British Columbia</span></div>
+    <div class="foot-bottom"><span>© <span id="year">2026</span> Oracle CPA. All rights reserved. <a class="foot-privacy" href="privacy.html">Privacy</a> <a class="foot-privacy" href="terms.html">Terms</a></span><span class="made-by">Made by <a href="https://www.opsverasystems.ca/" target="_blank" rel="noopener">Opsvera Systems</a></span><span>Chartered Professional Accountants · Surrey &amp; Nanaimo, British Columbia</span></div>
   </div>
 </footer>
 <button class="to-top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>

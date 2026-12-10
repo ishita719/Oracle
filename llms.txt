@@ -25,3 +25,4 @@
 
 - [Home](https://oraclecpa.ca/): services, team, client reviews, FAQ and contact
 - [Privacy Policy](https://oraclecpa.ca/privacy.html)
+- [Terms of Use](https://oraclecpa.ca/terms.html)

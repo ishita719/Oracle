@@ -15,6 +15,8 @@ It is a static site: no build step and no dependencies.
 | --- | --- |
 | `index.html` | The page and all its content |
 | `privacy.html` | Privacy policy (draft for client review) |
+| `terms.html` | Terms of use (draft for client review) |
+| `assets/css/preview.css` | Preview-only banner styles (delete at launch) |
 | `llms.txt` | Plain-text summary of services and offices for AI search |
 | `assets/css/style.css` | Layout, typography and colours |
 | `assets/css/motion.css`, `motion2.css`, `motion3.css` | Animation layers 1–3 |
@@ -42,7 +44,9 @@ The canonical URL, share image and sitemap point to **https://oraclecpa.ca/**. I
 
 Preview-only settings to undo at launch:
 
-- `index.html` and `privacy.html` carry `<meta name="robots" content="noindex, nofollow">` so the preview is not indexed. At launch, restore `index, follow, max-image-preview:large` on `index.html` and remove it from `privacy.html`. The canonical stays on https://oraclecpa.ca/.
+- Remove the "Preview by OpsVera Systems" banner: delete `assets/css/preview.css`, its `<link>`, the `.preview-banner` element and the `has-preview` class on `<body>` in `index.html`, `privacy.html` and `terms.html`.
+
+- `index.html` and `privacy.html` carry `<meta name="robots" content="noindex, nofollow">` so the preview is not indexed. At launch, restore `index, follow, max-image-preview:large` on `index.html` and remove it from `privacy.html` and `terms.html`. The canonical stays on https://oraclecpa.ca/.
 - The contact form sends nothing yet: it shows "Form connects to your office email at launch." Replace the submit handler in `assets/js/main.js` with a POST to a Worker endpoint that emails info@oraclecpa.ca (transactional email key stored with `wrangler secret put`, never committed), add Cloudflare Turnstile and a honeypot field, success and error states, and send a test enquiry.
 
 Still open, waiting on the client:
@@ -50,9 +54,9 @@ Still open, waiting on the client:
 - Booking and logins: "Book online" points to the WordPress site at oraclecpa.ca/appointments/new-appointment/. Agree the plan (for example moving WordPress to portal.oraclecpa.ca), update every link and test booking end to end before DNS changes.
 - Client Portal: no link until the client gives the correct URL.
 - Reviews mentioning "Hardeep" are flagged in an HTML comment until the client says keep, edit or replace.
-- `privacy.html` is a draft under BC PIPA; the client must review it and name a privacy officer. Add terms if required.
+- `privacy.html` (BC PIPA) and `terms.html` are drafts; the client must review both and name a privacy officer.
 - Replace the "SB" initials avatar with a photo of Sunbir once supplied.
-- Add `geo` coordinates to each office in the JSON-LD once confirmed from the Google Business Profile.
+- Office `geo` coordinates are in the JSON-LD (Nanaimo matched to the building; Surrey to the block on 152 St). Check both against the Google Business Profile pins.
 
 Already in place: favicon, logo, seal and share image are in `assets/img/` in this repo, so they ship with the production build; `llms.txt` summarises services and offices.
 

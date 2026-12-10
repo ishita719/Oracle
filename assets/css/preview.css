@@ -1,0 +1,7 @@
+/* PREVIEW ONLY: delete this file, its <link> and the .preview-banner element at launch */
+.preview-banner{position:fixed;inset:0 0 auto;z-index:150;height:28px;display:flex;align-items:center;justify-content:center;background:#120E26;color:rgba(255,255,255,.85);font:600 12px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:.06em;border-bottom:1px solid rgba(255,255,255,.12)}
+.preview-banner b{background:linear-gradient(120deg,#C13BD6,#2FC4B0);-webkit-background-clip:text;background-clip:text;color:transparent;margin-left:5px}
+body.has-preview{padding-top:0}
+body.has-preview .site-header{top:28px}
+html:has(body.has-preview){scroll-padding-top:112px}
+body.has-preview .legal-top{margin-top:28px}
